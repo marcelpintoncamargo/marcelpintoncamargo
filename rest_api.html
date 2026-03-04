@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+    <!-- Icon -->
+    <link rel="icon" href="{% static '../media/paw_color02_inverse.jpg' %}" >
+    <!-- font awesome icons-->
+
+    <!--font awesome icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/eliyantosarage/font-awesome-pro@main/fontawesome-pro-6.5.1-web/css/all.min.css" >
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Scroll bar .css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/scroll_bar.css' %}">
+    <!-- Jquery Javascript library  -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<style>
+
+/* Fonts Form Google Font ::- https://fonts.google.com/  -:: */
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap');
+/* End Fonts */
+
+/* Start Global rules */
+* {
+padding: 0;
+margin: 0;
+box-sizing: border-box;
+font-family: 'Bree Serif', serif;
+font-weight: bold;
+font-size: 18pt;
+}
+/* End Global rules */
+
+/* Start body rules */
+/* body {
+    background-image: conic-gradient(#56e8d7 0deg, #ff73a7 90deg, #56e8d7 180deg, #ff73a7 270deg, #56e8d7 360deg);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    opacity: .95;
+} */
+
+.header{
+    position: relative;
+    width:100% ;
+    height:100%;
+    background-color: #50bb99;
+    /* background-color: #00deff; */
+    display: flex;
+    flex-direction: row;
+}
+.left_img_header{
+    position: relative;
+    width: 33%;
+    height: 100%;
+    /* background-color: #6f6cde; */
+    background-color: #5068bb;
+    justify-content: space-evenly;
+}
+.central_img_header{
+    position: relative;
+    width: 33%;
+    height: 100%;
+    /* height: 100%; */
+    /* background-color: #55e26c; */
+    background-color: #5068bb;
+}
+.right_img_header{
+    position: relative;
+    width: 33%;
+    height: 100%;
+    /* height: 100%; */
+    /* background-color: #e2ca55; */
+    background-color: #5068bb;
+}
+.left_img_header_sub, .right_img_header_sub {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* background-color: #e2ca55; */
+    background-color: #5068bb;
+}
+
+.title{
+    font-size: 15pt;
+    font-family: 'Bree Serif', serif;
+    color: #2fff00;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 50px;
+    background-color: #2c3e50;
+}
+
+.description{
+    position: relative;
+    font-size: 15pt;
+    font-family: "Times New Roman", serif;
+    color: #ffdd00 ;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    text-align: center;
+    width: 100%;
+    height: 100px;
+    /* background-color: #5068bb; */
+}
+
+a{
+    color: #ffdd00 ;
+}
+
+.description:hover{
+    background-color: #be6cde;
+}
+
+.field-set{
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 20px;
+    row-gap: 20px;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    justify-content: space-evenly;
+    border: 2px solid green;
+}
+.fields{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid red;
+}
+
+#icon_home{
+    color: #b853c5;
+    font-size: 30px;
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 50%;
+    border: 2px solid black;
+}
+#icon_home:hover{
+    box-shadow:  -8px -8px 16px rgba(255,255,255,0.5),  8px 8px 16px rgba(255, 255, 255, 0.5),
+                 -8px 8px 16px rgba(255, 255, 255, 0.5), 8px -8px 16px rgba(255, 255, 255, 0.5);
+}
+.field_item,.field_label{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-content: space-evenly;
+    justify-content: space-evenly;
+    align-items: center;
+}
+/* inputs form  */
+input[class="input_text"]{
+    position: relative;
+    width: 250px;
+    height: 50px;
+    padding: 15px;
+    color: #000000;
+    outline: none;
+    border: none;
+    border-radius: 0px 5px 5px 0px;
+    transition: 0.2s linear;
+    font-family: 'Bree Serif', serif;
+    font-size: 15px;
+}
+
+.select{
+    position: relative;
+    display: flex;
+    width: 100px;
+    height: 50px;
+    line-height: 50px;
+    background: #fff;
+    outline: none;
+    border: none;
+    color: #000000;
+    overflow: hidden;
+    border-radius: 0px 5px 5px 0px;
+}
+
+select{
+    flex: 1;
+    padding: 0 .5em;
+    color: #000000;
+    cursor: pointer;
+    font-family: 'Bree Serif', serif;
+    font-size: 15px;
+    appearance: none;
+    outline: 0;
+    border: 0;
+    background-image: none;
+}
+
+/* Arrow  HTML Symbol */
+.select::after{
+    content: '\2B9B';
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0 .5em;
+    font-size: 20px;
+    color: #000000;
+    background: rgb(255, 255, 255);
+    cursor: pointer;
+    pointer-events: none;
+    transition: .25s all ease;
+}
+
+.select:hover::after{
+    color: #ff73a7;
+}
+
+select option{
+    font-family: 'Bree Serif', serif;
+    font-size: 15px;
+}
+
+.input-item {
+    background: #fff;
+    color: #333;
+    padding: 14.5px 0px 15px 9px;
+    border-radius: 5px 0px 0px 5px;
+    height: 50px;
+}
+
+button {
+    display: inline-block;
+    color: #252537;
+    width: 100px;
+    height: 50px;
+    background: #fff;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s linear;
+    letter-spacing: 0.05em;
+    font-family: 'Satisfy', cursive;
+    font-weight: bold;
+    font-size: 20pt;
+    box-shadow:  -8px -8px 16px rgba(255,255,255,0.5),  8px 8px 16px rgba(255, 255, 255, 0.5),
+                    -8px 8px 16px rgba(255, 255, 255, 0.5), 8px -8px 16px rgba(255, 255, 255, 0.5);
+}
+
+/* buttons hover */
+button:hover {
+    color: #ff73a7;
+    transform: translatey(3px);
+    box-shadow:  -8px -8px 16px #f80061,  8px 8px 16px #f80061,
+                    -8px 8px 16px #f80061, 8px -8px 16px #f80061;
+}
+
+/* buttons hover Animation */
+button:hover {
+    animation: ani9 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes ani9 {
+    0% {
+        transform: translateY(3px);
+    }
+    100% {
+        transform: translateY(5px);
+    }
+}
+
+</style>
+
+<body>
+    <div class="header">
+        <div class="left_img_header">
+            <div class="title">
+                Rest Framework Task apiview
+            </div>
+        
+            <div class="description" >
+                <a href="api_overview_path/">
+{#                    href="{% url 'api_overview_name' %}"#}
+                API overview
+                </a>
+            </div>
+
+            <div class="description" >
+                <a href="task_create_path/">
+{#                    href="{% url 'task_create_name' %}"#}
+                Create
+                </a>
+            </div>
+             <div class="description" >
+                <a href="task_list_path/">
+{#                    href="{% url 'task_list_name' %}"#}
+                Read
+                </a>
+            </div>
+            
+            <!-- ******************** TaskModel @api_view(['POST']) com Form *********************** -->
+            <form method = "POST" action = ""  enctype="multipart/form-data" name="form_taskmodel_update_name">
+                {% csrf_token %}
+                <div class="description">
+                    <div class="field_label">
+                        <label for="first_name_id">Select ID:</label>
+                    </div>
+                    <div class="field_item">
+                        <span class="input-item">
+                                <i class="fa-solid fa-people-group"></i>
+                        </span>
+                        <div class="select">
+                            <select name="select_chat_sync_consumer_name" id="taskmodel_update_id">
+                                {% for task in tasks %}
+                                    <option value="{{ group.id }}">{{ task.id }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <button>Update</button>
+                </div>
+            </form>
+            
+            <div class="description" >
+                <!-- <a href="task_delete_path/<str:pk>/"> -->
+{#                    href="{% url 'task_delete_name' %}"#}
+                Delete
+                </a>
+            </div>
+            <div class="left_img_header_sub">
+                <div class="title">
+                    Rest Framework Task viewsets.ModelViewSet
+                </div>
+                <div class="description" >
+                    <a href="rest_api_path/taskmodel_viewset_path">
+                    Create and Read all
+                    </a>
+                </div>
+                <!-- ******************** saveimagemodel Viewset *********************** -->
+                <!-- <form method = "POST" action = ""  enctype="multipart/form-data" name="form_taskmodel_viewset_name">
+                    {% csrf_token %}
+                    <div class="description">
+                        <div class="field_label">
+                            <label for="first_name_id">Save Image Model ID:</label>
+                        </div>
+                        <div class="field_item">
+                            <span class="input-item">
+                                    <i class="fa-solid fa-people-group"></i>
+                            </span>
+                            <div class="select">
+                                <select name="select_chat_sync_consumer_name" id="taskmodel_viewset_id">
+                                    {% for group in groups %}
+                                        <option value="{{ group.id }}">{{ group.id }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <button>Update</button>
+                    </div>
+                </form> -->
+                <div class="description"  >
+                    <div class="field_label">
+                        <label for="first_name_id">Select ID:</label>
+                    </div>
+                    <div class="field_item">
+                        <span class="input-item">
+                                <i class="fa-solid fa-people-group"></i>
+                        </span>
+                        <div class="select">
+                            <select name="select_chat_sync_consumer_name" id="taskmodel_viewset_id">
+                                {% for task in tasks %}
+                                    <option value="{{ group.id }}">{{ task.id }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <a id="taskmodel_viewset_send_id" href="rest_api_path/taskmodel_viewset_path/<str:pk>/">
+    {#                    href="{% url 'taskmodel_update_name' %}"#}
+                    Update and Delete
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="central_img_header">
+            <div class="title">
+                API application Cloudinary
+            </div>
+            <div class="description" >
+                <a href="cloudinary_path">
+{#                    href="{% url 'cloudinary_name' %}"#}
+                Cloudinary with Task Models.py show data
+                </a>
+            </div>
+             <div class="description" >
+                <a href="upload_cloudinary_path">
+{#                    href="{% url 'upload_cloudinary_name' %}"#}
+                Backend image processing to Cloudinary using SaveImageModel Models.py
+                </a>
+            </div>
+            <div class="description" >
+                <a href="get_images_cloudinary_path">
+{#                    href="{% url 'get_images_cloudinary_name' %}"#}
+                Cloudinary with SaveImageModel Models.py show data
+                </a>
+            </div>
+        </div>
+
+        <div class="right_img_header">
+            <div class="title">
+                Rest Framework SaveImageModel apiview
+            </div>
+        
+            <div class="description" >
+                <a href="api_overview_saveimagemodel_path/">
+{#                    href="{% url 'api_overview_saveimagemodel_name' %}"#}
+                API overview
+                </a>
+            </div>
+
+            <div class="description" >
+                <a href="saveimagemodel_create_path/">
+{#                    href="{% url 'saveimagemodel_create_name' %}"#}
+                Create
+                </a>
+            </div>
+             <div class="description" >
+                <a href="saveimagemodel_list_path/">
+{#                    href="{% url 'saveimagemodel_list_name' %}"#}
+                Read all
+                </a>
+            </div>
+            <!-- <div class="description"  >
+                <div class="field_item">
+                    <span class="input-item">
+                            <i class="fa-solid fa-people-group"></i>
+                    </span>
+                    <div class="select">
+                        <select name="select_chat_sync_consumer_name" id="saveimagemodel_update_id">
+                            {% for group in groups %}
+                                <option value="{{ group.id }}">{{ group.id }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <a id="saveimagemodel_update_send_id" href="saveimagemodel_update_path/<str:pk>/">
+{#                    href="{% url 'saveimagemodel_update_name' %}"#}
+                Update
+                </a>
+            </div> -->
+            <!-- ******************** SaveImageModel @api_view(['POST']) com Form *********************** -->
+            <form method = "POST" action = ""  enctype="multipart/form-data" name="form_saveimagemodel_update_name">
+                {% csrf_token %}
+                <div class="description">
+                    <div class="field_label">
+                        <label for="first_name_id">Select ID:</label>
+                    </div>
+                    <div class="field_item">
+                        <span class="input-item">
+                                <i class="fa-solid fa-people-group"></i>
+                        </span>
+                        <div class="select">
+                            <select name="select_chat_sync_consumer_name" id="saveimagemodel_update_id">
+                                {% for group in saveimagemodels %}
+                                    <option value="{{ group.id }}">{{ group.id }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <button>Update</button>
+                </div>
+            </form>
+            <div class="description" >
+                <!-- <a href="saveimagemodel_delete_path/<str:pk>/"> -->
+{#                    href="{% url 'saveimagemodel_delete_name' %}"#}
+                Delete
+                </a>
+            </div>
+            
+            
+            <div class="right_img_header_sub">
+                <div class="title">
+                    Rest Framework SaveImageModel viewsets.ModelViewSet
+                </div>
+                <div class="description" >
+                    <a href="rest_api_path/saveimagemodel_viewset_path">
+    {#                    href="{% url 'saveimagemodel_delete_name' %}"#}
+                    Create and Read all
+                    </a>
+                </div>
+                <!-- ******************** saveimagemodel Viewset *********************** -->
+                <!-- <form method = "POST" action = ""  enctype="multipart/form-data" name="form_saveimagemodel_viewset_name">
+                    {% csrf_token %}
+                    <div class="description">
+                        <div class="field_label">
+                            <label for="first_name_id">Save Image Model ID:</label>
+                        </div>
+                        <div class="field_item">
+                            <span class="input-item">
+                                    <i class="fa-solid fa-people-group"></i>
+                            </span>
+                            <div class="select">
+                                <select name="select_chat_sync_consumer_name" id="saveimagemodel_viewset_id">
+                                    {% for group in groups %}
+                                        <option value="{{ group.id }}">{{ group.id }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <button>Update</button>
+                    </div>
+                </form> -->
+                <div class="description"  >
+                    <div class="field_label">
+                        <label for="first_name_id">Select ID:</label>
+                    </div>
+                    <div class="field_item">
+                        <span class="input-item">
+                                <i class="fa-solid fa-people-group"></i>
+                        </span>
+                        <div class="select">
+                            <select name="select_chat_sync_consumer_name" id="saveimagemodel_viewset_id">
+                                {% for group in saveimagemodels %}
+                                    <option value="{{ group.id }}">{{ group.id }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <a id="saveimagemodel_viewset_send_id" href="rest_api_path/saveimagemodel_viewset_path/<str:pk>/">
+    {#                    href="{% url 'saveimagemodel_update_name' %}"#}
+                    Update and Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+
+////***************************  SaveImageModel @api_view(['POST']) com Form   **************************
+$(document).ready(function(){
+    // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+    var group_name = $('#saveimagemodel_update_id').find('option:selected').text()
+    
+
+    var action = "/saveimagemodel_update_path/" +  group_name + "/"
+    console.log(action)
+    $('form[name="form_saveimagemodel_update_name"]').attr('action', action);
+})
+
+$('#saveimagemodel_update_id').on('change', function(){
+    // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+    var group_name = $('#saveimagemodel_update_id').find('option:selected').text()
+
+    var action = "/saveimagemodel_update_path/" + group_name + "/"
+    console.log(action)
+    $('form[name="form_saveimagemodel_update_name"]').attr('action', action);
+
+})
+
+////***************************  SaveImageModel @api_view(['POST'])  **************************
+// $(document).ready(function(){
+
+//     // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+
+//     var group_name = $('#saveimagemodel_update_id').find('option:selected').text()
+//     console.log(group_name)
+//     var action = "/saveimagemodel_update_path/" + group_name + "/"
+//     console.log(action)
+
+//     var hrefValue = $("#saveimagemodel_update_send_id").attr('href');
+//     console.log('hrefValue', hrefValue);
+
+//     $("#saveimagemodel_update_send_id").attr('href', action);
+//     var change = $("#saveimagemodel_update_send_id").attr('href');
+//     console.log('change', change);
+    
+// })
+
+// $('#saveimagemodel_update_id').on('change', function(){
+
+//     // Get the group.name from views.py --> groups = Group_Model.objects.all()
+//     var group_name = $('#saveimagemodel_update_id').find('option:selected').text()
+//     console.log('group_name', group_name)
+//     var action = "/saveimagemodel_update_path/" +  group_name + "/"
+//     console.log('action', action)
+
+//     var hrefValue = $("#saveimagemodel_update_send_id").attr('href');
+//     console.log('hrefValue', hrefValue);
+
+//     $("#saveimagemodel_update_send_id").attr('href', action);
+//     var change = $("#saveimagemodel_update_send_id").attr('href');
+//     console.log('change', change);
+// })
+
+
+
+
+////***************************  SaveImageModel Viewset  **************************
+$(document).ready(function(){
+
+    // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+
+    var group_name = $('#saveimagemodel_viewset_id').find('option:selected').text()
+    console.log(group_name)
+    var action = "rest_api_path/saveimagemodel_viewset_path/" + group_name + "/"
+    console.log(action)
+
+    var hrefValue = $("#saveimagemodel_viewset_send_id").attr('href');
+    console.log('hrefValue', hrefValue);
+
+    $("#saveimagemodel_viewset_send_id").attr('href', action);
+    var change = $("#saveimagemodel_viewset_send_id").attr('href');
+    console.log('change', change);
+    
+})
+
+$('#saveimagemodel_viewset_id').on('change', function(){
+
+    // Get the group.name from views.py --> groups = Group_Model.objects.all()
+    var group_name = $('#saveimagemodel_viewset_id').find('option:selected').text()
+    console.log('group_name', group_name)
+    var action = "rest_api_path/saveimagemodel_viewset_path/" +  group_name + "/"
+    console.log('action', action)
+
+    
+    
+    var hrefValue = $("#saveimagemodel_viewset_send_id").attr('href');
+    console.log('hrefValue', hrefValue);
+
+    $("#saveimagemodel_viewset_send_id").attr('href', action);
+    var change = $("#saveimagemodel_viewset_send_id").attr('href');
+    console.log('change', change);
+})
+
+////***************************  SaveImageModel Viewset com Form **************************
+// $(document).ready(function(){
+//     // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+//     var group_name = $('#saveimagemodel_viewset_id').find('option:selected').text()
+    
+
+//     var action = "rest_api_path/saveimagemodel_viewset_path/" +  group_name + "/"
+//     console.log(action)
+//     $('form[name="form_saveimagemodel_viewset_name"]').attr('action', action);
+// })
+
+// $('#saveimagemodel_viewset_id').on('change', function(){
+//     // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+//     var group_name = $('#saveimagemodel_viewset_id').find('option:selected').text()
+
+//     var action = "rest_api_path/saveimagemodel_viewset_path/" + group_name + "/"
+//     console.log(action)
+//     $('form[name="form_saveimagemodel_viewset_name"]').attr('action', action);
+
+// })
+
+
+////***************************  TaskModel @api_view(['POST']) com Form   **************************
+$(document).ready(function(){
+    // Get the group.name from views.py --> tasks = Task.objects.all()
+    var group_name = $('#taskmodel_update_id').find('option:selected').text()
+    
+
+    var action = "/task_update_path/" +  group_name + "/"
+    console.log(action)
+    $('form[name="form_taskmodel_update_name"]').attr('action', action);
+})
+
+$('#taskmodel_update_id').on('change', function(){
+    // Get the group.name from views.py --> groups = SaveImageModel.objects.all()
+    var group_name = $('#taskmodel_update_id').find('option:selected').text()
+
+    var action = "/task_update_path/" + group_name + "/"
+    console.log(action)
+    $('form[name="form_taskmodel_update_name"]').attr('action', action);
+
+})
+
+
+////***************************  Task Viewset  **************************
+$(document).ready(function(){
+
+// Get the group.name from views.py --> tasks = Task.objects.all()
+
+var group_name = $('#taskmodel_viewset_id').find('option:selected').text()
+console.log(group_name)
+var action = "rest_api_path/taskmodel_viewset_path/" + group_name + "/"
+console.log(action)
+
+var hrefValue = $("#taskmodel_viewset_send_id").attr('href');
+console.log('hrefValue', hrefValue);
+
+$("#taskmodel_viewset_send_id").attr('href', action);
+var change = $("#taskmodel_viewset_send_id").attr('href');
+console.log('change', change);
+
+})
+
+$('#taskmodel_viewset_id').on('change', function(){
+
+// Get the group.name from views.py --> groups = Group_Model.objects.all()
+var group_name = $('#taskmodel_viewset_id').find('option:selected').text()
+console.log('group_name', group_name)
+var action = "rest_api_path/taskmodel_viewset_path/" +  group_name + "/"
+console.log('action', action)
+
+
+
+var hrefValue = $("#taskmodel_viewset_send_id").attr('href');
+console.log('hrefValue', hrefValue);
+
+$("#taskmodel_viewset_send_id").attr('href', action);
+var change = $("#taskmodel_viewset_send_id").attr('href');
+console.log('change', change);
+})
+
+</script>
+
+</html>

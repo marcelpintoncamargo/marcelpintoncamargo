@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+{% load leaflet_tags %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoDjango</title>
+    {% leaflet_js %}
+    {% leaflet_css %}
+    <!-- Icon -->
+    <link rel="icon" href="{% static '../media/paw_color02_inverse.jpg' %}">
+    <!-- Scroll bar -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/scroll_bar.css' %}">
+
+    <!-- Ajax Leaflet .js -->
+    <script src="{% static 'leaflet.ajax.js' %}"></script>
+    <script src="{% static 'leaflet.ajax.min.js' %}"></script>
+    <!-- Ajax Jquery library .js-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- Menu toggle .css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/menu_toggle.css' %}" />
+
+    <!-- Button styles .css-->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/button_style_01.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/button_style_02.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/button_style_03.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/button_style_04.css' %}" />
+</head>
+
+<style>
+
+@import url("https://fonts.googleapis.com/css?family=Montserrat&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+}
+
+body{
+    /* background: linear-gradient(
+                            90deg,
+                            rgba(0,212,255,1) 0%,
+                            rgba(9,9,121,1) 50%,
+                            rgba(0,212,255,1) 100%
+                            );*/
+    overflow-x: hidden;
+    height: 100%;
+    /* background-image: url("../../media/geometries_backgrounds/11.jpg"); */
+    background-image: url("/static/../media/geometries_backgrounds/11.jpg");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	z-index: 1;
+}
+
+.container_appear{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 50px;
+    transition: 1s;
+    z-index: 1;
+    border: 4px solid red;
+}
+
+.top{
+    position:relative;
+    width: 100%;
+    height: 100%;
+    /* min-height: 40px; */
+    display:flex;
+    flex-direction: row;
+    align-items:center;
+    align-content: center;
+    justify-content:space-evenly;
+    background-color: #660000;
+}
+
+.header_01, .header_02, .header_03, .header_04 {
+    position:relative;
+    top:0px;
+    display: none;
+    {#display:flex;#}
+    {#flex-direction: row;#}
+    justify-content:space-evenly;
+    align-items: stretch;
+    align-content: center;
+    grid-template-columns: auto auto auto auto auto;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    width:100%;
+    height: 0px;
+    {#min-height: 160px;#}
+    background-image: url("/static/../media/geometries_backgrounds/polygon-1.jpg");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+    font-family: 'Times New Roman', Times, serif;
+    border-top: 2px solid #a03b00;
+    border-bottom: 2px solid #a03b00;
+    {#transition: 1s;#}
+    transition: height 1s, opacity 1s;
+    opacity: 0;
+}
+
+.header_01.active, .header_02.active, .header_03.active, .header_04.active{
+    display: grid;
+    opacity: 0;
+    height: 0;
+    transition: height 1s, opacity 1s;
+}
+
+.header_01.active.show {
+    opacity: 1;
+    height: 160px;
+}
+
+.header_02.active.show, .header_03.active.show, .header_04.active.show {
+    opacity: 1;
+    height: 300px;
+}
+
+.header_02{
+    background-image: url("/static/../media/geometries_backgrounds/polygon-1.jpg");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+    {#background-color: #73b6e6;#}
+    height: 0px;
+}
+
+.header_03{
+    background-image: url("/static/../media/geometries_backgrounds/polygon-24.jpg");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+    {#background-color: #73b6e6;#}
+    height: 0px;
+}
+
+.header_04{
+    background-image: url("/static/../media/geometries_backgrounds/polygon-24.jpg");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+    {#background-color: #73b6e6;#}
+    height: 0px;
+}
+
+#label_green_led{
+    position:relative;
+    display: block;
+    color: #ffec98;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20pt;
+}
+
+.messagebox{
+    display: none;
+    float: left;
+    z-index: 1; /* Sit on top */
+    width: 40%; /* Full width */
+    height: 50px; /* Full height */
+    /* overflow: auto;  */
+    background-color: #660000;
+    border: 2px solid #a03b00;
+    border-radius: 10px;
+    color: #ffec98;
+    margin: auto;
+    text-align: center;
+    vertical-align: middle;
+    justify-content: center;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 15pt;
+}
+
+#gis{
+    position: relative;
+    height : 680px;
+    border:40px solid #a03b00;
+    top: 60px;
+    z-index: 2 ;
+    transition: 1s;
+    width: calc(100% - 80px) ;
+}
+
+h1 {
+  font-weight: 400;
+}
+
+a{
+    color: unset;
+    text-decoration:none;
+}
+
+</style>
+<body>
+
+{#<div class="container_appear" onmouseover="toggleSidebar()" onmouseout="toggleSidebar()">#}
+<div class="container_appear" >
+        <div class="top">
+            <label id = "label_green_led"> Information </label>
+            <label id = "label_green_led"> Control & Automation 01 </label>
+        </div>
+</div>
+
+<div class="menubox">
+
+
+<div id = "menuToggle_01">
+  <input type="checkbox" id="toggle_01">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+</div>
+<div id = "menuToggle_02">
+  <input type="checkbox" id="toggle_02">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+</div>
+<div id = "menuToggle_03">
+  <input type="checkbox" id="toggle_03">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+</div>
+<div id = "menuToggle_04">
+  <input type="checkbox" id="toggle_04">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+</div>
+</div>
+
+<div class="header_01">
+    <!-- *******************  MESSAGE BOX INFORMATION ***************************-->
+    <div class="messagebox" id="message_box">
+        <h3>Message Sent!!!</h3>
+    </div>
+
+    <button id="add_geometries_id" class = "button_style_01 small">
+        <a href = "geo_application_tutorial_path" style="font-size: 12pt; line-height: 1.5;" >
+{#                        {% url 'geo_application_tutorial_name' %}#}
+            Layers and side tab tool
+        </a>
+    </button>
+    <button id="add_geometries_id" class = "button_style_01 small">
+        <a href = "geo_application_path" >
+{#                        {% url 'geo_application_name' %}#}
+            Africa and Counties
+        </a>
+    </button>
+    <button id="add_geometries_id" class = "button_style_01 small" style="font-size: 12pt; line-height: 1.5;">
+        <a href = "get_counties_path" >
+{#                        {% url 'get_counties_name' %}#}
+            AJAX request JSON data (serialized geojson) counties
+        </a>
+    </button>
+    <button id="add_geometries_id" class = "button_style_01 small" style="font-size: 12pt; line-height: 1.5;">
+        <a href = "json_counties_path" >
+{#                        {% url 'json_counties_name' %}#}
+            REST FRAMEWORK API JSON data (serialized geojson) counties
+        </a>
+    </button>
+    <button id="add_geometries_id" class = "button_style_01 small" style="font-size: 12pt; line-height: 1.5;">
+        <a href = "get_africa_path" >
+{#                        {% url 'get_africa_name' %}#}
+            AJAX request JSON data (serialized geojson) Africa
+        </a>
+    </button>
+
+    <button id="add_geometries_id" class = "button_style_01 small" style="font-size: 12pt; line-height: 1.5;">
+        <a href = "geo_application_path_02" >
+{#                        {% url 'geo_application_02_name' %}#}
+            Counties data from Github
+        </a>
+    </button>
+    <button id="add_geometries_id" class = "button_style_01 small">
+        <a href = "geo_application_path_03" >
+{#                        {% url 'geo_application_name_03' %}#}
+            Time Series of Points
+        </a>
+    </button>
+    <button id="add_geometries_id" class = "button_style_01 small" style="font-size: 12pt; line-height: 1.5;">
+        <a href = "get_points_path" >
+{#                        {% url 'get_points_name' %}#}
+            AJAX request JSON data (serialized geojson) points
+        </a>
+    </button>
+</div>
+<div class="header_02">
+            <button class="corner-button">
+                <a href = "postgis/country_capitals_path" >
+{#                    {% url 'country_capitals_name' %}#}
+                    <span>Countries and Capitals from Postgresql Database</span>
+                </a>
+             </button>
+
+            <button class="corner-button">
+                <a href = "postgis/country_capitals_model_path" >
+{#                    {% url 'country_capitals_model_name' %}#}
+                    <span>Countries and Capitals from Postgresql Database</span>
+                </a>
+             </button>
+
+            <button class="corner-button">
+                <a href = "postgis/get_country_geojson_path" >
+{#                    {% url 'get_country_geojson_name' %}#}
+                    <span>AJAX request JSON data (serialized geojson) Countries Geometry</span>
+                </a>
+             </button>
+
+            <button class="corner-button">
+                <a href = "postgis/get_capitals_geojson_path" >
+{#                    {% url 'get_capitals_geojson_name' %}#}
+                    <span>AJAX request JSON data (serialized geojson) Capitals Geometry</span>
+                </a>
+             </button>
+
+            <button class="corner-button">
+                <a href = "postgis/framework_country_capitals_path" >
+{#                    {% url 'framework_country_capitals_name' %}#}
+                    <span>REST FRAMEWORK API JSON data (serialized geojson) Countries and Capitals</span>
+                </a>
+             </button>
+
+            <button class="corner-button">
+                <a href = "postgis/country_capitals_ajax_path" >
+{#                    {% url 'country_capitals_ajax_name' %}#}
+                    <span>Countries and Capitals</span>
+                </a>
+             </button>
+</div>
+
+<div class="header_03">
+    <button id="button_shadow" class="fill">
+      <a href = "routes/dynamic_map_path" >
+{#                                {% url 'dynamic_map_name' %}#}
+        Route and table
+      </a>
+    </button>
+
+    <button id="button_shadow" class="pulse">
+          <a href = "routes/elevation_geojson_path" >
+{#                                {% url 'elevation_geojson_name' %}#}
+            Elevation GeoJSON 01
+          </a>
+    </button>
+
+    <button id="button_shadow" class="close">
+          <a href = "routes/elevation_geojson_02_path" >
+{#                                {% url 'elevation_geojson_02_name' %}#}
+            Elevation GeoJSON 02
+          </a>
+    </button>
+
+    <button id="button_shadow" class="raise">
+          <a href = "routes/elevation_geojson_03_path" >
+{#                                {% url 'elevation_geojson_03_name' %}#}
+             Elevation GeoJSON 03
+          </a>
+    </button>
+
+    <button id="button_shadow" class="up">
+          <a href = "routes/elevation_geojson_04_path" >
+{#                                {% url 'elevation_geojson_04_name' %}#}
+              Elevation GeoJSON 04
+          </a>
+    </button>
+
+    <button id="button_shadow" class="slide">
+          <a href = "routes/elevation_geojson_05_path" >
+{#                                {% url 'elevation_geojson_05_name' %}#}
+            Elevation GeoJSON 05
+          </a>
+    </button>
+
+    <button id="button_shadow" class="offset">
+          <a href = "routes/elevation_geojson_05_path" >
+{#                                {% url 'elevation_geojson_06_name' %}#}
+            Elevation GeoJSON 06
+          </a>
+    </button>
+</div>
+
+<div class="header_04">
+    <a href = "drawing/geo_drawing_path" >
+{#   {% url 'geo_drawing_name' %}#}
+        <button class="btn_style_01 type1">
+            Geo Drawing 01
+
+        </button>
+    </a>
+
+    <a href = "drawing/geo_drawing_save_database_path" >
+{#   {% url 'geo_drawigeo_drawing_save_database_name' %}#}
+        <button class="btn_style_01 type2">
+           AJAX request JSON data GeoDrawing
+
+        </button>
+    </a>
+
+    <a href = "drawing/geo_drawing_ajax_reset_path" >
+{#   {% url 'geo_drawing_ajax_reset_name' %}#}
+        <button class="btn_style_01 type3">
+           AJAX reset JSON data GeoDrawing
+
+        </button>
+    </a>
+
+    <button class="btn_style_01 type4">
+    Effect Four
+    </button>
+</div>
+</body>
+
+<script type="text/javascript">
+
+var delayInMilliseconds = 1000; //1 second
+
+
+
+var mini = true;
+
+function toggleSidebar() {
+  if (mini) {
+    console.log("opening sidebar");
+    console.log(document.getElementsByClassName("container_appear").length)
+    document.getElementsByClassName("container_appear")[0].style.height = "198px"
+    document.getElementById("gis").style.marginTop = "0px";
+    this.mini = false;
+  }
+  else {
+    console.log("closing sidebar");
+    document.getElementsByClassName("container_appear")[0].style.height = "38px"
+    document.getElementById("gis").style.marginTop = "0px";
+    this.mini = true;
+  }
+}
+
+$("input[type='checkbox'][id$='toggle_01']").on('change', function() {
+    if($('#toggle_01').prop('checked')){
+        console.log('Checked')
+        $(".header_01").addClass("active");
+        setTimeout( function() {
+          $(".header_01").addClass("show")
+            console.log('delay ok')
+        }, 100); // 2000ms = 1s
+    }
+    else{
+        console.log("closing sidebar");
+        $(".header_01").removeClass("show");
+        setTimeout( function() {
+          $(".header_01").removeClass("active")
+            console.log('delay ok')
+        }, 1000); // 2000ms = 1s
+        document.getElementById("gis").style.marginTop = "0px";
+    }
+})
+
+$("input[type='checkbox'][id$='toggle_02']").on('change', function() {
+    if($('#toggle_02').prop('checked')){
+
+        $(".header_02").addClass("active");
+        setTimeout( function() {
+          $(".header_02").addClass("show")
+            console.log('delay ok')
+        }, 100); // 2000ms = 1s
+    }
+    else{
+        console.log("closing sidebar");
+        $(".header_02").removeClass("show");
+        setTimeout( function() {
+          $(".header_02").removeClass("active")
+            console.log('delay ok')
+        }, 1000); // 2000ms = 1s
+        document.getElementById("gis").style.marginTop = "0px";
+    }
+})
+
+$("input[type='checkbox'][id$='toggle_03']").on('change', function() {
+    if($('#toggle_03').prop('checked')){
+        $(".header_03").addClass("active");
+        setTimeout( function() {
+          $(".header_03").addClass("show")
+            console.log('delay ok')
+        }, 100); // 2000ms = 1s
+        document.getElementById("gis").style.marginTop = "0px";
+    }
+    else{
+        console.log("closing sidebar");
+        $(".header_03").removeClass("show");
+        setTimeout( function() {
+          $(".header_03").removeClass("active")
+            console.log('delay ok')
+        }, 1000); // 2000ms = 1s
+        document.getElementById("gis").style.marginTop = "0px";
+    }
+})
+
+$("input[type='checkbox'][id$='toggle_04']").on('change', function() {
+    if($('#toggle_04').prop('checked')){
+        $(".header_04").addClass("active");
+        setTimeout( function() {
+          $(".header_04").addClass("show")
+            console.log('delay ok')
+        }, 100); // 2000ms = 1s
+        document.getElementById("gis").style.marginTop = "0px";
+    }
+    else{
+        console.log("closing sidebar");
+        $(".header_04").removeClass("show");
+        setTimeout( function() {
+          $(".header_04").removeClass("active")
+            console.log('delay ok')
+        }, 1000); // 2000ms = 1s
+        document.getElementById("gis").style.marginTop = "0px";
+    }
+})
+
+
+
+</script>
+
+{% leaflet_map "gis" callback="window.map_init_basic" %}
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <!--JQuery Javascript-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+    <script src="https://apis.google.com/js/client.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+     <!-- Ajax Jquery library .js-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- Icon -->
+    <link rel="icon" href="{% static '../media/paw_color02_inverse.jpg' %}" >
+    <!--Scroll bar-->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/scroll_bar.css' %}">
+    <!-- cow form style .css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/input_form_index.css' %}">
+     <!-- Letter style .css -->
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/letter_style.css' %}">
+    
+    <!--font awesome icons -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+}
+
+body {
+    width: 100% ;
+    /* background-image: url("/static/../media/Stockyard.jpg"); */
+    height: 1900px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    overflow-y: scroll;
+}
+section{
+    position: absolute;
+    width:100% ;
+}
+
+.icon_header_01 {
+    position: absolute;
+    display:flex;
+    flex-direction: column;
+    background-image: linear-gradient(-225deg, #E3FDF5 50%, #FFE6FA 50%);
+    width:120px;
+    height: 100px;
+    border: 2px solid black;
+    justify-content: center;
+    align-items: center;
+    left: 30px;
+	top: 0;
+}
+
+.icon_header_02 {
+    position: absolute;
+    display:flex;
+    flex-direction: column;
+    background-image: linear-gradient(-225deg, #E3FDF5 50%, #FFE6FA 50%);
+    width:120px;
+    height: 100px;
+    border: 2px solid black;
+    justify-content: center;
+    align-items: center;
+    right: 30px;
+	top: 0;
+}
+
+.icon_header_02:hover #icon_document,
+.icon_header_01:hover #icon_sign_out, 
+.icon_header_02:hover #icon_sign_out, 
+.icon_header_02:hover #icon_home{
+color: white;
+}
+.icon_label{
+color: black;
+}
+
+#icon_document, #icon_sign_out, #icon_home{
+color: red;
+font-size: 30px;
+background-color: black;
+padding: 12px;
+border-radius: 50%;
+border: 2px solid black;
+}
+
+</style>
+
+
+<body>
+
+<div class="login-wrap">
+    <div class="login-html">
+        <div class="tab_container">
+            <input id="tab_01" type="radio" name="tab" class="radio_01" checked>
+			<label for="tab_01" class="tab">rest api</label>
+			<input id="tab_02" type="radio" name="tab" class="radio_02">
+			<label for="tab_02" class="tab">http</label>
+            <input id="tab_03" type="radio" name="tab" class="radio_03">
+			<label for="tab_03" class="tab">websocket</label>
+            <input id="tab_04" type="radio" name="tab" class="radio_04">
+			<label for="tab_04" class="tab">mqtt</label>
+        </div>
+            <!-- Change page between student and teacher !!! -->
+<!-- ***********************  SHOW BEEF, MILK AND ALL COWS    *****************************-->
+        <div class="login-form">
+            <div class="radio_01_container">
+                <section>
+                    {% include 'rest_api.html' %}
+                </section>
+            </div>
+            <div class="radio_02_container">
+                <section>
+                    {% include 'http/index.html' %}
+                </section>
+            </div>
+            <div class="radio_03_container">
+                <section>
+                    {% include 'websocket/index.html' %}
+                </section>
+            </div>
+            <div class="radio_04_container">
+                <section>
+                   <p>
+                    {% include 'mqtt/index.html' %}
+                   </p>
+                </section>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="text-effect">
+    <!-- Select the text in the preview and type in your own -->
+    <h1 class="neon" data-text="Rest API & HTTP" contenteditable>
+        Rest API & HTTP
+    </h1>
+    <h1 class="neon" data-text="Websocket & MQTT" contenteditable>
+        Websocket & MQTT
+    </h1>
+    <div class="gradient"></div>
+    <div class="spotlight"></div>
+</div>
+
+
+
+<div class="icon_header_01">
+    <label class="icon_label">GeoDjango</label>
+    <a href = "{% url 'geo_home_page_name' %}">
+        <i class="fa fa-globe" id = "icon_sign_out" aria-hidden="true"></i>
+    </a>
+</div>
+
+<div class="icon_header_02">
+    <label class="icon_label">Log out</label>
+    <a href = "{% url 'user_logout_name' %}">
+    <!-- <a href = "http://127.0.0.1:8000/logout_path/"> -->
+        <i class="fa fa-sign-out" id = "icon_sign_out" aria-hidden="true"></i>
+    </a>
+</div>
+
+
+</body>
+
+
+<script>
+
+var tab_active
+
+function window_active(){
+    var selected_id = $('input[type="radio"]:checked').attr('id')
+    tab_active = $("label[for='"+ selected_id +"']").text()
+
+    if (tab_active == "rest api") {
+        $(".radio_01_container").css("transform", "rotate(0)")
+        $(".radio_02_container").css("transform", "rotateY(90deg)")
+        $(".radio_03_container").css("transform", "rotateY(90deg)")
+        $(".radio_04_container").css("transform", "rotateY(90deg)")
+    }
+    else if (tab_active == "http"){
+        $(".radio_01_container").css("transform", "rotateY(90deg)")
+        $(".radio_02_container").css("transform", "rotate(0)")
+        $(".radio_03_container").css("transform", "rotateY(90deg)")
+        $(".radio_04_container").css("transform", "rotateY(90deg)")
+    }
+    else if (tab_active == "websocket"){
+        $(".radio_01_container").css("transform", "rotateY(90deg)")
+        $(".radio_02_container").css("transform", "rotateY(90deg)")
+        $(".radio_03_container").css("transform", "rotate(0)")
+        $(".radio_04_container").css("transform", "rotateY(90deg)")
+    }
+    else if (tab_active == "mqtt"){
+        $(".radio_01_container").css("transform", "rotateY(90deg)")
+        $(".radio_02_container").css("transform", "rotateY(90deg)")
+        $(".radio_03_container").css("transform", "rotateY(90deg)")
+        $(".radio_04_container").css("transform", "rotate(0)")
+    }
+}
+
+$('input[type="radio"]').on('change', function() {
+    window_active()
+})
+
+$(window).on('load', function(){
+    window_active()
+});
+
+// Appear and Disappear the block with messages
+$(document).ready(function(){
+    setTimeout(function(){
+        document.getElementById("alert_success").style.display = "none";
+        }, 4000);
+});
+
+</script>
+
+</html>
